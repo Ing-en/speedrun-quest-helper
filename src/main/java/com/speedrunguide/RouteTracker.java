@@ -77,6 +77,8 @@ class RouteTracker
 	@Getter
 	@Nullable
 	private WorldPoint target;
+	@Nullable
+	private Guide.Step targetStep;
 	@Getter
 	@Nullable
 	private String targetLabel;
@@ -120,8 +122,7 @@ class RouteTracker
 		npcs = Collections.emptyList();
 		items = Collections.emptyList();
 		objects = Collections.emptyList();
-		target = null;
-		targetLabel = null;
+		setTarget(null, null, null);
 		targetOutlined = false;
 		arrived = true;
 		path = Collections.emptyList();
@@ -130,6 +131,19 @@ class RouteTracker
 		nextPath = Collections.emptyList();
 		nextFrom = null;
 		nextGoals = null;
+	}
+
+	void setTarget(@Nullable Guide.Step step, @Nullable WorldPoint location, @Nullable String label)
+	{
+		targetStep = step;
+		target = location;
+		targetLabel = label;
+	}
+
+	/** A sidebar click, hotkey or quest event can change steps before the next route update. */
+	boolean reachedTarget(Guide.Step step, WorldPoint here, int radius)
+	{
+		return step == targetStep && target != null && withinOnPlane(here, target, radius);
 	}
 
 	void update(@Nullable Guide.Step step, @Nullable Guide.Step next, boolean wantPath)
@@ -208,8 +222,7 @@ class RouteTracker
 			viaReached = reached(step, here, to, viaReached);
 			goals = goals(step, here, to, viaReached);
 		}
-		target = to;
-		targetLabel = label;
+		setTarget(step, to, label);
 		targetOutlined = nearestNpc != null || nearestItem != null || objectAt(foundObjects, to);
 
 		// Some paths only make sense after a teleport has landed

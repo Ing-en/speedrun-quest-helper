@@ -173,6 +173,25 @@ public class GuideLibraryTest
 	}
 
 	@Test
+	public void changingStepsCannotReuseTheDairyCowAsTheCook()
+	{
+		Guide cook = library.byName("Cook's Assistant");
+		Guide.Step milk = cook.step(8);
+		Guide.Step home = cook.step(9);
+		WorldPoint cow = milk.getTarget().worldPoint();
+		WorldPoint kitchen = home.getTarget().worldPoint();
+		int radius = home.getDone().getArrive();
+		RouteTracker route = new RouteTracker(null, null);
+		route.setTarget(milk, cow, "Dairy cow");
+		assertFalse(route.reachedTarget(home, cow, radius));
+		route.setTarget(home, kitchen, "Cook");
+		assertFalse(route.reachedTarget(home, cow, radius));
+		assertTrue(route.reachedTarget(home, kitchen, radius));
+		route.clear();
+		assertFalse(route.reachedTarget(home, kitchen, radius));
+	}
+
+	@Test
 	public void questProgressPicksTheStep()
 	{
 		Guide xMarks = library.byName("X Marks the Spot");

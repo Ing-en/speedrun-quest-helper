@@ -4,6 +4,13 @@
 
 A RuneLite plugin for [Quest Speedrunning](https://oldschool.runescape.wiki/w/Quest_Speedrunning). It walks you through the OSRS Wiki speedrun guide for a quest, one step at a time. It covers all 15 speedrun quests. Cook's Assistant and X Marks the Spot have been played through in game; the other 13 routes are built from the wiki guides and Quest Helper's data and are marked in the sidebar until they have been checked. The game already keeps the time, so this plugin only tells you what to do next.
 
+## What changed
+
+These fixes were vibe-coded with OpenAI Codex.
+
+- Arrival checks now use a target only if it belongs to the current step. In Cook's Assistant, standing by the cow can no longer mark you as having reached the Cook when you switch steps.
+- The RuneLite compatibility check now catches a failed Gradle build even when the log saves successfully.
+
 ## Features
 
 It is made for the in-game Quest Speedrunning mode and its trophy times, not for speedrun.com runs: the speedrun.com rules don't allow Plugin Hub plugins.

@@ -348,11 +348,9 @@ public class SpeedrunGuidePlugin extends Plugin
 		}
 
 		// Checks that could already be true before reaching the step only count for the current one
-		WorldPoint target = route.getTarget();
 		Player player = client.getLocalPlayer();
-		if (own != null && ((own.getArrive() > 0 && target != null && player != null
-			&& player.getWorldLocation().getPlane() == target.getPlane()
-			&& player.getWorldLocation().distanceTo2D(target) <= own.getArrive())
+		if (own != null && ((own.getArrive() > 0 && player != null
+			&& route.reachedTarget(now, player.getWorldLocation(), own.getArrive()))
 			|| (own.getLack() != null && !names.contains(GuideText.normalize(own.getLack())))
 			|| (own.getVarbit() != null && own.varbitDone(client.getVarbitValue(own.getVarbit())))
 			|| (player != null && own.inside(player.getWorldLocation().getX(), player.getWorldLocation().getY(),
