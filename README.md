@@ -1,5 +1,17 @@
 # Speedrun Quest Helper
 
+> [!NOTE]
+> ## 🤝 Looking for collaborators
+>
+> I'm looking for people who would like to help with this plugin. I also want time to play the game and build other things, so an extra pair of hands would mean a lot.
+>
+> Ways to help:
+> - **Play a route and report back.** 13 of the 15 quest routes still need to be checked in game.
+> - **Fix or improve a route**, such as a wrong tile, a missing highlight or a step that doesn't move on.
+> - **Work on the code**, from small bug fixes to new features.
+>
+> Interested? [Open an issue](https://github.com/Ing-en/speedrun-quest-helper/issues/new) and say hi, or send a pull request.
+
 > **This plugin is vibe coded.** Claude (an AI coding assistant) wrote it with my direction and in-game testing. Cook's Assistant and X Marks the Spot have been played through and tweaked in-game, but not every line has been hand-reviewed.
 
 A RuneLite plugin for [Quest Speedrunning](https://oldschool.runescape.wiki/w/Quest_Speedrunning). It walks you through the OSRS Wiki speedrun guide for a quest, one step at a time. It covers all 15 speedrun quests. Cook's Assistant and X Marks the Spot have been played through in game; the other 13 routes are built from the wiki guides and Quest Helper's data and are marked in the sidebar until they have been checked. The game already keeps the time, so this plugin only tells you what to do next.
